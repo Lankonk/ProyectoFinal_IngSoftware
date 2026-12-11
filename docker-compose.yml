@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: horarios_db
+    restart: unless-stopped
+    # Docker Compose lee .env automáticamente; si no existe, usa estos valores por defecto.
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-horarios}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-horarios}
+      POSTGRES_DB: ${POSTGRES_DB:-horarios}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Los scripts de esta carpeta se ejecutan solo la primera vez (volumen vacío).
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
