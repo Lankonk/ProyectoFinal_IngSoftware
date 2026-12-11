@@ -1,0 +1,14 @@
+# Variables de entorno locales
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Sistema / editores
+.DS_Store
+.idea/
+.vscode/
