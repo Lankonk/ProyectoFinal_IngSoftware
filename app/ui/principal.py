@@ -42,7 +42,7 @@ def pantalla_seleccion() -> list[Materia] | None:
     st.header("1. Tus datos")
 
     carreras = cargar_carreras()
-    carrera_id, nombre, tiene_plan = st.selectbox(
+    carrera_id, _, tiene_plan = st.selectbox(
         "Carrera",
         carreras,
         index=None,
