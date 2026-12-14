@@ -34,9 +34,13 @@ docker compose down -v && docker compose up -d
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt     # psycopg (Postgres) + pytest
+pip install -r requirements-dev.txt     # psycopg (Postgres), Streamlit y pytest
 pytest                                  # las pruebas de la base se omiten si no está levantada
+streamlit run app/ui/principal.py       # abre la interfaz en http://localhost:8501
 ```
+
+La interfaz ([`app/ui/`](app/ui/)) necesita la base levantada. Primero el alumno elige su
+carrera, su semestre y si va a tiempo, y después ajusta su lista de materias.
 
 La capa de datos ([`app/datos/`](app/datos/)) se conecta con las mismas variables del `.env`
 (o los valores por defecto), más `POSTGRES_HOST` (por defecto `localhost`):
