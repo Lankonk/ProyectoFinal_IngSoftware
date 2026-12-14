@@ -29,3 +29,24 @@ recréala para que se vuelvan a ejecutar (se borran los datos):
 ```bash
 docker compose down -v && docker compose up -d
 ```
+
+## App en Python
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt     # psycopg (Postgres) + pytest
+pytest                                  # las pruebas de la base se omiten si no está levantada
+```
+
+La capa de datos ([`app/datos/`](app/datos/)) se conecta con las mismas variables del `.env`
+(o los valores por defecto), más `POSTGRES_HOST` (por defecto `localhost`):
+
+```python
+from app.datos import listar_carreras, materias_del_plan, grupos_de_materias
+from app.motor import generar_horarios
+
+carreras = listar_carreras()                    # [(id, nombre, tiene_plan), ...]
+materias = materias_del_plan(carreras[0][0])     # list[Materia], todos los semestres
+grupos = grupos_de_materias([m.clave for m in materias if m.semestre == 3])
+horarios = generar_horarios(grupos)
+```
