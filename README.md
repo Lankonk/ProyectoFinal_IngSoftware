@@ -67,3 +67,6 @@ los mismos scripts de `db/init/`. Si alguna prueba falla, el PR se marca con una
 - [Prácticas de DevOps](docs/devops.md)
 - [Costos](docs/costos.md)
 - [Estimado de usuarios](docs/estimado-usuarios.md)
+- [Casos de uso](docs/casos-de-uso.md)
+- [Arquitectura](docs/arquitectura.md)
+- [Definición de 3 pruebas](docs/pruebas.md)
