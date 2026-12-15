@@ -1,0 +1,56 @@
+# Integración continua: corre todas las pruebas en cada PR y en cada push a main.
+# Si alguna falla, el PR se marca con una ❌ antes de que alguien lo acepte.
+name: Pruebas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+
+    # La misma base que usamos en local (docker-compose.yml), con los mismos
+    # valores por defecto, para que también corran las pruebas de la capa de datos.
+    services:
+      db:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: horarios
+          POSTGRES_PASSWORD: horarios
+          POSTGRES_DB: horarios
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U horarios -d horarios"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      PGPASSWORD: horarios
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Instalar dependencias
+        run: pip install -r requirements-dev.txt
+
+      # En local, Docker ejecuta estos scripts al crear la base; aquí se cargan a mano.
+      - name: Cargar esquema y datos ficticios
+        run: |
+          for script in db/init/*.sql; do
+            echo "Cargando $script"
+            psql -h localhost -U horarios -d horarios -v ON_ERROR_STOP=1 -q -f "$script"
+          done
+
+      # -rs muestra por qué se omitió una prueba: aquí no debería omitirse ninguna.
+      - name: Correr pruebas
+        run: pytest -rs
