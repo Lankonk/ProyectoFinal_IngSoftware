@@ -40,7 +40,8 @@ streamlit run app/ui/principal.py       # abre la interfaz en http://localhost:8
 ```
 
 La interfaz ([`app/ui/`](app/ui/)) necesita la base levantada. Primero el alumno elige su
-carrera, su semestre y si va a tiempo, y después ajusta su lista de materias.
+carrera, su semestre y si va a tiempo, después ajusta su lista de materias y al final ve
+todos sus horarios sin traslapes en una cuadrícula semanal, con filtros y orden.
 
 La capa de datos ([`app/datos/`](app/datos/)) se conecta con las mismas variables del `.env`
 (o los valores por defecto), más `POSTGRES_HOST` (por defecto `localhost`):
