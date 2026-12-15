@@ -75,7 +75,7 @@ La aplicación seguiría funcionando como un monolito, pero contaríamos con una
 
 - Utilizaríamos varias instancias de la aplicación para repartir las solicitudes y evitar que una sola tenga que atender a todos los usuarios.
 - La cantidad de instancias podría aumentar durante las inscripciones y reducirse cuando termine ese periodo.
-- La base de datos estaría alojada en un servicio administrado en la nube, con respaldos automáticos para evitar perder información.
+- La base de datos estaría alojada en un servicio administrado por el ITAM, con respaldos automáticos para evitar perder información.
 - Implementaríamos una caché para reutilizar horarios que ya fueron generados, evitando realizar los mismos cálculos varias veces.
 
 ### 2.3 Base de datos
@@ -88,8 +88,7 @@ Para esto utilizaríamos migraciones con Alembic, que permitirían registrar y a
 
 También sería importante reforzar la seguridad de la aplicación, especialmente porque estaría disponible para los alumnos del ITAM.
 
-- Las contraseñas y credenciales se guardarían en servicios diseñados para proteger este tipo de información, en lugar de incluirlas en el código.
-- El acceso se realizaría mediante la cuenta institucional del ITAM.
+- Las credenciales se guardarían en servicios diseñados para proteger este tipo de información, en lugar de incluirlas en el código.
 - Utilizaríamos Dependabot para recibir avisos sobre posibles vulnerabilidades en las dependencias del proyecto.
 - Mantendríamos protegida la rama `main`, de manera que ningún cambio pueda integrarse sin una revisión y sin pasar las pruebas correspondientes.
 
