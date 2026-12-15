@@ -67,7 +67,8 @@ def sin_cache():
 @pytest.fixture
 def app():
     with patch("app.datos.listar_carreras", return_value=CARRERAS), \
-         patch("app.datos.materias_del_plan", return_value=PLAN):
+         patch("app.datos.materias_del_plan", return_value=PLAN), \
+         patch("app.datos.grupos_de_materias", return_value={}):
         prueba = AppTest.from_file("../app/ui/principal.py")
         prueba.run()
         yield prueba
