@@ -80,8 +80,10 @@ def pantalla_seleccion() -> list[Materia] | None:
     )
     elegidas = [por_clave[c] for c in claves]
 
-    for aviso in seleccion.avisos_prerrequisitos(elegidas, plan):
-        st.warning(aviso, icon="⚠️")
+    # Si va a tiempo, ya aprobó lo de semestres anteriores: los avisos sobran.
+    if not a_tiempo:
+        for aviso in seleccion.avisos_prerrequisitos(elegidas, plan):
+            st.warning(aviso, icon="⚠️")
 
     if elegidas:
         st.metric("Créditos", seleccion.total_creditos(elegidas))

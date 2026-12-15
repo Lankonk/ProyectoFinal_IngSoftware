@@ -83,7 +83,7 @@ def test_a_tiempo_carga_materias_del_semestre(app):
     app.selectbox[0].select(CARRERAS[1]).run()
     app.selectbox[1].select(2).run()
     assert app.multiselect[0].value == ["MAT-14101", "COM-11102"]
-    assert len(app.warning) == 2
+    assert not app.warning  # si va a tiempo no se muestran prerrequisitos
     assert app.session_state["materias_elegidas"] == PLAN[2:]
 
 
@@ -94,6 +94,7 @@ def test_sin_ir_a_tiempo_arma_su_lista(app):
     assert "Sugerencia" in app.caption[0].value
     app.multiselect[0].select("MAT-14101").run()
     assert app.session_state["materias_elegidas"] == [PLAN[2]]
+    assert app.warning[0].value.startswith("Cálculo II requiere")
     assert app.metric[0].value == "6"
 
 
