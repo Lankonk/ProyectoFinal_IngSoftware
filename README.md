@@ -54,3 +54,13 @@ materias = materias_del_plan(carreras[0][0])     # list[Materia], todos los seme
 grupos = grupos_de_materias([m.clave for m in materias if m.semestre == 3])
 horarios = generar_horarios(grupos)
 ```
+
+## Integración continua
+
+Cada Pull Request y cada push a `main` corren todas las pruebas en GitHub Actions
+([`.github/workflows/pruebas.yml`](.github/workflows/pruebas.yml)), con un Postgres que carga
+los mismos scripts de `db/init/`. Si alguna prueba falla, el PR se marca con una ❌.
+
+## Documentación
+
+- [Prácticas de DevOps](docs/devops.md)
